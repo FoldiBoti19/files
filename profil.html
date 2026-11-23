@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil – Filmesoldal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-oldal="profil">
+  <div id="fejlec"></div>
+
+  <section class="profil-sav">
+    <div class="ertekelesek" aria-label="Értékelések eloszlása">
+      <div class="oszlopok" id="oszlopok"></div>
+      <div class="csillagok" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    </div>
+    <div class="felhasznalo">
+      <div class="felhasznalo-kep" id="avatar"></div>
+      <h2 class="felhasznalonev" id="nev"></h2>
+      <p class="followerek">65 follower</p>
+      <button type="button" class="gomb kicsi" id="kilep">Kilépés</button>
+    </div>
+    <div class="statisztika">
+      <p class="stat-cim">Filmek:</p><p class="stat-szam" id="filmszam">0</p>
+      <p class="stat-cim">Lista:</p><p class="stat-szam" id="listaszam">0</p>
+    </div>
+  </section>
+
+  <main>
+    <h2 class="cim">Legutóbb értékelt</h2>
+    <section class="poszterek" id="poszterek"></section>
+  </main>
+
+  <script src="tmdb.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
