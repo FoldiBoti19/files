@@ -1,37 +1,20 @@
 <!DOCTYPE html>
-<html lang="hu">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profil – Filmesoldal</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body data-oldal="profil">
-  <div id="fejlec"></div>
-
-  <section class="profil-sav">
-    <div class="ertekelesek" aria-label="Értékelések eloszlása">
-      <div class="oszlopok" id="oszlopok"></div>
-      <div class="csillagok" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-    </div>
-    <div class="felhasznalo">
-      <div class="felhasznalo-kep" id="avatar"></div>
-      <h2 class="felhasznalonev" id="nev"></h2>
-      <p class="followerek">65 follower</p>
-      <button type="button" class="gomb kicsi" id="kilep">Kilépés</button>
-    </div>
-    <div class="statisztika">
-      <p class="stat-cim">Filmek:</p><p class="stat-szam" id="filmszam">0</p>
-      <p class="stat-cim">Lista:</p><p class="stat-szam" id="listaszam">0</p>
-    </div>
-  </section>
-
-  <main>
-    <h2 class="cim">Legutóbb értékelt</h2>
-    <section class="poszterek" id="poszterek"></section>
-  </main>
-
-  <script src="tmdb.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Profil – Filmex</title><link rel="stylesheet" href="style.css"></head>
+<body data-oldal="profil"><div id="fejlec"></div>
+<section class="profil-sav">
+  <div class="ertekelesek" aria-label="Értékelések eloszlása"><div class="oszlopok" id="oszlopok"></div><div class="csillagok" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></div>
+  <div class="felhasznalo"><div class="felhasznalo-kep" id="avatar"></div><h2 class="felhasznalonev" id="nev"></h2><p class="followerek" id="baratszam">0 barát</p><p class="bio" id="bio"></p>
+    <button type="button" class="gomb kicsi" id="beall-gomb">⚙ Beállítások</button> <button type="button" class="gomb kicsi" id="kilep">Kilépés</button></div>
+  <div class="statisztika"><p class="stat-cim">Filmek:</p><p class="stat-szam" id="filmszam">0</p><p class="stat-cim">Lista:</p><p class="stat-szam" id="listaszam">0</p></div>
+</section>
+<main>
+  <section id="beallitasok" class="beallitasok" hidden><h2 class="cim">Beállítások</h2>
+    <form id="beall-urlap">
+      <label>Profilkép</label><div id="av-valaszto" class="avatarok"></div>
+      <label for="b-nev">Név</label><input id="b-nev" name="nev" maxlength="30" required>
+      <label for="b-bio">Bemutatkozás</label><textarea id="b-bio" name="bio" rows="3" maxlength="200" placeholder="Írj magadról pár mondatot..."></textarea>
+      <p id="beall-hiba" class="hiba" role="alert"></p><button class="gomb">Mentés</button>
+    </form></section>
+  <h2 class="cim">Legutóbb értékelt</h2><section class="poszterek" id="poszterek"></section>
+</main>
+<script src="tmdb.js"></script><script src="tmdb-extra.js"></script><script src="backend.js"></script><script src="app.js"></script></body></html>

@@ -110,6 +110,40 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acel);bo
 .gorgeto{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 16px;scrollbar-width:thin;scrollbar-color:var(--vonal) transparent}
 .gorgeto .poszter{flex:0 0 170px;scroll-snap-align:start}
 
+
+
+
+[hidden]{display:none!important}
+.link{color:var(--acel);text-decoration:underline}.link:hover{color:var(--arany)}
+.fulek{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fulek button{background:var(--felulet);color:var(--halk);border:1px solid var(--vonal);border-radius:20px;padding:7px 16px;font:inherit;cursor:pointer}
+.fulek button.aktiv{color:#12100c;background:var(--arany);border-color:var(--arany);font-weight:700}
+.szuro-resz{display:flex;flex-wrap:wrap;gap:12px}
+.szemelyek{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:18px}
+.szemely-kartya{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.szemely-kartya:hover strong{color:var(--arany)}
+.szemely-kartya strong{font-size:.95rem}
+.szemely-kartya span{color:var(--halk);font-size:.8rem}
+.szemely-kep{width:100px;height:100px;border-radius:50%;background:var(--felulet2) center/cover no-repeat;border:2px solid var(--vonal);display:flex;align-items:center;justify-content:center;font-size:2.2rem}
+.szemely-nagy{aspect-ratio:2/3}
+.tagok{display:flex;flex-direction:column;gap:12px}
+.tag-kartya{display:flex;align-items:center;gap:14px;background:var(--felulet);border:1px solid var(--vonal);border-radius:8px;padding:10px 14px}
+.tag-kartya>div:nth-child(2){flex:1}
+.tag-kartya p{color:var(--halk);font-size:.9rem}
+.tag-av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+.gomb.barat{background:var(--arany);color:#12100c}
+.bio{color:#c5cedb;max-width:34ch;margin:6px auto 10px;line-height:1.4}
+.felhasznalo .gomb{margin:0 3px}
+.beallitasok{background:var(--felulet);border:1px solid var(--vonal);border-radius:10px;padding:8px 24px 24px;margin-bottom:20px}
+.beallitasok form{display:flex;flex-direction:column;gap:8px;max-width:460px}
+.avatarok{display:flex;flex-wrap:wrap;gap:10px}
+.av-opcio input{position:absolute;opacity:0}
+.av-opcio span{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;cursor:pointer;border:3px solid transparent}
+.av-opcio input:checked+span{border-color:var(--arany)}
+.av-opcio input:focus-visible+span{outline:2px solid var(--acel)}
+
+
+
 @media(max-width:800px){
   .hero{min-height:380px}
   .hero h2{font-size:2rem}

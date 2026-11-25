@@ -61,3 +61,45 @@
      if (rend === "ev") param["primary_release_date.lte"] = new Date().toISOString().slice(0, 10);
      return filmLista("/discover/movie", param);
    }
+
+   /* ===== TMDB kiegészítés: színészek, rendezők, személyek =====
+   A tmdb.js UTÁN kell betölteni (használja a tmdb(), KEP és film_ elemeit). */
+const szemely_ = p => ({
+  id: p.id,
+  nev: p.name,
+  kep: p.profile_path ? KEP + "w185" + p.profile_path : null,
+  terulet: p.known_for_department || "",
+  szerep: p.character || ""
+});
+
+/* Egy film szereplői (szerepnévvel) és rendezői */
+async function szereplok(filmId) {
+  const d = await tmdb(`/movie/${filmId}/credits`);
+  return {
+    szereplok: d.cast.slice(0, 12).map(szemely_),
+    rendezok: d.crew.filter(c => c.job === "Director").map(szemely_)
+  };
+}
+
+/* Személykeresés; üres keresésnél a most népszerű emberek jönnek */
+async function keresSzemely(q) {
+  const d = q ? await tmdb("/search/person", { query: q, include_adult: false }) : await tmdb("/person/popular");
+  return d.results.map(szemely_);
+}
+
+/* Egy személy adatai + filmjei (színészként és rendezőként) */
+async function szemelyAdat(id) {
+  const [p, h] = await Promise.all([tmdb("/person/" + id), tmdb(`/person/${id}/movie_credits`)]);
+  const mind = [
+    ...h.cast.map(m => ({ ...m, szerep: m.character })),
+    ...h.crew.filter(m => m.job === "Director").map(m => ({ ...m, szerep: "Rendező" }))
+  ];
+  const filmek = [...new Map(mind.map(m => [m.id, m])).values()]
+    .sort((a, b) => b.popularity - a.popularity).slice(0, 20)
+    .map(m => ({ ...film_(m), szerep: m.szerep }));
+  return {
+    ...szemely_(p),
+    kep: p.profile_path ? KEP + "w500" + p.profile_path : null,
+    szul: p.birthday, hely: p.place_of_birth, bio: p.biography, filmek
+  };
+}

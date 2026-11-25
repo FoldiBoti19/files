@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Keresés – Filmesoldal</title><link rel="stylesheet" href="style.css"></head>
+<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Keresés – Filmex</title><link rel="stylesheet" href="style.css"></head>
 <body data-oldal="kereses"><div id="fejlec"></div>
 <main>
-<h2 class="cim">Filmek keresése</h2>
-<div class="szuro"><input type="search" id="q" placeholder="Film címe..." aria-label="Keresés"><select id="mufaj" aria-label="Műfaj"><option value="">Minden műfaj</option></select><select id="rend" aria-label="Rendezés"><option value="ertek">Értékelés szerint</option><option value="ev">Legújabb elöl</option><option value="cim">Cím szerint</option></select></div>
+<h2 class="cim">Keresés</h2>
+<div class="fulek" id="fulek"><button type="button" class="aktiv" data-ful="filmek">Filmek</button><button type="button" data-ful="szemelyek">Színészek és rendezők</button><button type="button" data-ful="tagok">Tagok</button></div>
+<div class="szuro"><input type="search" id="q" placeholder="Film címe..." aria-label="Keresés">
+<div id="filmszuro" class="szuro-resz"><select id="mufaj" aria-label="Műfaj"><option value="">Minden műfaj</option></select><select id="rend" aria-label="Rendezés"><option value="nepszeru">Népszerűség szerint</option><option value="ertek">Értékelés szerint</option><option value="ev">Legújabb elöl</option><option value="cim">Cím szerint</option></select></div></div>
 <section class="poszterek" id="talalatok"></section>
-
 </main>
-<script src="tmdb.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<script src="tmdb.js"></script><script src="tmdb-extra.js"></script><script src="backend.js"></script><script src="app.js"></script></body></html>
